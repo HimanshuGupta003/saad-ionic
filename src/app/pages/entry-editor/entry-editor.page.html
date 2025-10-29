@@ -1,0 +1,96 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="dismissModal()">Cancel</ion-button>
+    </ion-buttons>
+    <ion-title>{{ pageTitle }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button 
+        (click)="saveEntry()" 
+        [strong]="true" 
+        [disabled]="entryTitle.trim() === ''"
+      >
+        Save
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <div class="photo-container">
+    <img [src]="entryPhoto" *ngIf="entryPhoto" />
+    <ion-button (click)="addPhoto()" *ngIf="!entryPhoto" expand="block" fill="outline">
+      <ion-icon name="camera-outline" slot="start"></ion-icon>
+      Add Photo
+    </ion-button>
+    <ion-button (click)="removePhoto()" *ngIf="entryPhoto" expand="block" fill="clear" color="danger">
+      Remove Photo
+    </ion-button>
+  </div>
+  <ion-list>
+    <ion-item>
+      <ion-label position="stacked">Date</ion-label>
+      <ion-datetime-button datetime="datetime"></ion-datetime-button>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Title</ion-label>
+      <ion-input
+        type="text"
+        placeholder="My Amazing Day"
+        [(ngModel)]="entryTitle"
+      ></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Tags</ion-label>
+      <ion-input
+        type="text"
+        placeholder="e.g. work, gratitude, fun"
+        [(ngModel)]="entryTagsString"
+      ></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Entry</ion-label>
+      <ion-textarea
+        placeholder="Write your entry here..."
+        [autoGrow]="true"
+        rows="10"
+        [(ngModel)]="entryContent"
+      ></ion-textarea>
+    </ion-item>
+  </ion-list>
+
+  <div class="mood-selector ion-padding-start ion-padding-end">
+    <ion-label>How are you feeling?</ion-label>
+    <ion-segment [(ngModel)]="entryMood" value="neutral">
+      <ion-segment-button value="happy">
+        <ion-label>😃</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="good">
+        <ion-label>😊</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="neutral">
+        <ion-label>😐</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="sad">
+        <ion-label>😢</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+  
+  <div class="location-status ion-padding-start ion-padding-end">
+    <ion-label color="medium">
+      <ion-icon name="location-outline" slot="start"></ion-icon>
+      {{ locationStatus }}
+    </ion-label>
+  </div>
+
+  <ion-modal [keepContentsMounted]="true">
+    <ng-template>
+      <ion-datetime 
+        id="datetime" 
+        [(ngModel)]="entryDate"
+      ></ion-datetime>
+    </ng-template>
+  </ion-modal>
+</ion-content>

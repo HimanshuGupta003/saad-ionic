@@ -1,17 +1,59 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+    <ion-title>My Diary</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
+      <ion-title size="large">My Diary</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <div *ngIf="entries.length === 0" class="empty-state">
+    <ion-icon name="book-outline"></ion-icon>
+    <h3>No Entries Yet</h3>
+    <p>Tap the "+" button to create your first entry.</p>
+  </div>
+
+  <ion-list *ngIf="entries.length > 0" class="entry-list">
+    <ion-item-sliding *ngFor="let entry of entries" class="entry-item">
+      
+      <ion-item button [detail]="true" (click)="editEntry(entry.id)">
+        <div class="date-badge" slot="start">
+          <span class="month">{{ entry.date | date: 'MMM' }}</span>
+          <span class="day">{{ entry.date | date: 'd' }}</span>
+          <span class="year">{{ entry.date | date: 'yyyy' }}</span>
+        </div>
+        <ion-label>
+          
+          <img [src]="getSafePhotoUrl(entry.photo)" *ngIf="entry.photo" class="entry-photo" />
+          <h2>{{ entry.title }}</h2>
+          <div class="tags-container" *ngIf="entry.tags && entry.tags.length > 0">
+            <span *ngFor="let tag of entry.tags" class="tag">
+              {{ tag }}
+            </span>
+          </div>
+          <p>{{ entry.content | slice:0:100 }}...</p>
+        </ion-label>
+
+        <div class="mood-display" slot="end">
+          {{ getMoodEmoji(entry.mood) }}
+        </div>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="deleteEntry(entry.id)">
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="createNewEntry()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

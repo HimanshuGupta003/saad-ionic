@@ -1,0 +1,16 @@
+/*
+ * ----------------------------------------
+ * Photo Container Styling
+ * ----------------------------------------
+*/
+.photo-container {
+  margin-bottom: 16px; // Space below the photo
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px; // Rounded corners
+    border: 1px solid var(--ion-color-step-200, #e0e0e0);
+    margin-bottom: 8px;
+  }
+}

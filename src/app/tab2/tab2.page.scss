@@ -1,0 +1,17 @@
+/*
+ * This targets the ion-content on this page
+ * and disables its ability to scroll.
+*/
+:host {
+  ion-content {
+    --overflow: hidden;
+  }
+}
+
+/*
+ * This gives the map its size.
+*/
+#map {
+  width: 100%;
+  height: 100%;
+}

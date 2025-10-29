@@ -1,0 +1,168 @@
+:host ion-content::part(scroll) {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+/* Makes the list cards feel modern */
+.entry-list {
+  padding: 0;
+  background: transparent;
+  padding-bottom: 80px; 
+}
+
+.entry-item {
+  margin: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --padding-start: 0;
+  --inner-padding-end: 0; // We keep this but fix the label padding manually
+}
+
+ion-item::part(native) {
+  border-radius: 12px;
+}
+
+/* * Date Badge Styling
+ */
+.date-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 65px;   // --- FIX: Reduced from 70px
+  height: 65px;  // --- FIX: Reduced from 70px
+  background-color: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  border-radius: 12px 0 0 12px;
+  margin-right: 12px;
+  padding: 6px 4px;
+}
+
+.date-badge .month {
+  font-size: 0.7em; // --- FIX: Reduced from 0.8em
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.date-badge .day {
+  font-size: 1.5em; // --- FIX: Reduced from 1.8em
+  font-weight: 700;
+  line-height: 1;
+}
+
+.date-badge .year {
+  font-size: 0.7em;
+  opacity: 0.8;
+}
+
+/* * --- NEW FIX FOR "HIDDEN TEXT" ---
+ * This manually adds padding to the label
+ * ONLY when it's in an item with a detail arrow.
+*/
+.entry-item ion-label {
+  padding-right: 16px; 
+}
+// ---------------------------------
+
+ion-label h2 {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+ion-label p {
+  font-size: 0.9em;
+  color: var(--ion-color-medium-shade);
+}
+
+/* * Empty State Styling 
+ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 70%; 
+  color: var(--ion-color-medium);
+  text-align: center;
+}
+
+.empty-state ion-icon {
+  font-size: 80px;
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+
+.empty-state h3 {
+  font-weight: 600;
+}
+
+/* * ----------------------------------------
+ * "Pop-in" Animation for Floating Button
+ * ----------------------------------------
+*/
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+ion-fab {
+  opacity: 0;
+  transform: scale(0.5);
+  animation-name: pop-in;
+  animation-duration: 0.4s;
+  animation-timing-function: ease-out;
+  animation-delay: 0.3s;
+  animation-fill-mode: forwards;
+}
+
+/*
+ * ----------------------------------------
+ * Mood Emoji Styling
+ * ----------------------------------------
+*/
+.mood-display {
+  font-size: 1.6em; // Make the emoji a bit bigger
+  margin-right: 8px;  // Add some space before the "detail" arrow
+  // This prevents it from feeling cramped
+}
+
+/*
+ * ----------------------------------------
+ * Tag Styling
+ * ----------------------------------------
+*/
+.tags-container {
+  display: flex;
+  flex-wrap: wrap; // Allows tags to wrap to the next line
+  gap: 6px; // Space between tags
+  margin-top: 8px; // Space below the title
+  margin-bottom: 4px; // Space above the content
+}
+
+.tag {
+  background-color: var(--ion-color-light-shade, #f0f0f0);
+  color: var(--ion-color-medium-shade, #555);
+  padding: 4px 10px; // Vertical and horizontal padding
+  border-radius: 12px; // Makes it a "pill" shape
+  font-size: 0.75em;
+  font-weight: 600;
+}
+
+/*
+ * ----------------------------------------
+ * Entry Photo Styling
+ * ----------------------------------------
+*/
+.entry-photo {
+  width: 100%;
+  height: 150px;       // Give it a fixed height
+  object-fit: cover;   // This makes the image fill the space, cropping as needed
+  border-radius: 6px;  // Rounded corners
+  margin-bottom: 8px;  // Space between the photo and the title
+}
