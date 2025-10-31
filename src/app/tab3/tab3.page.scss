@@ -1,0 +1,269 @@
+/* ========================================
+   HEADER - Warm Gradient
+   ======================================== */
+.modern-header {
+  ion-toolbar {
+    --background: transparent;
+  }
+}
+
+.gradient-toolbar {
+  --background: linear-gradient(135deg, #B6AE9F 0%, #C5C7BC 100%);
+  --color: #2d2620;
+  border-bottom: 1px solid rgba(222, 222, 209, 0.5);
+  box-shadow: 0 2px 8px rgba(182, 174, 159, 0.2);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.header-icon {
+  font-size: 1.5rem;
+  color: #2d2620;
+}
+
+.title-text {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #2d2620;
+  letter-spacing: 1.5px;
+}
+
+/* ========================================
+   CONTENT - Warm Background
+   ======================================== */
+.modern-content {
+  --background: linear-gradient(180deg, #FBF3D1 0%, #DEDED1 100%);
+}
+
+.settings-container {
+  padding: 20px 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   SECTIONS
+   ======================================== */
+.settings-section {
+  margin-bottom: 28px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.section-icon {
+  font-size: 1.25rem;
+  color: #B6AE9F;
+}
+
+.section-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #2d2620;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+/* ========================================
+   INFO CARD
+   ======================================== */
+.info-card {
+  background: rgba(251, 243, 209, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(45, 38, 32, 0.08);
+  border: 1px solid rgba(197, 199, 188, 0.3);
+  margin: 0;
+}
+
+.app-info {
+  text-align: center;
+  padding: 16px;
+}
+
+.app-icon-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #B6AE9F 0%, #C5C7BC 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: 0 4px 16px rgba(182, 174, 159, 0.3);
+}
+
+.app-icon {
+  font-size: 2.5rem;
+  color: #2d2620;
+}
+
+.app-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2d2620;
+  margin: 0 0 4px 0;
+}
+
+.app-version {
+  font-size: 0.875rem;
+  color: #8a8475;
+  margin: 0 0 12px 0;
+}
+
+.app-description {
+  font-size: 0.9375rem;
+  color: #5a5047;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ========================================
+   STATS GRID
+   ======================================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background: rgba(251, 243, 209, 0.9);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid rgba(197, 199, 188, 0.3);
+  box-shadow: 0 4px 12px rgba(45, 38, 32, 0.08);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(182, 174, 159, 0.25);
+    border-color: #B6AE9F;
+  }
+}
+
+.stat-icon {
+  font-size: 2rem;
+  color: #B6AE9F;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2d2620;
+  margin: 4px 0;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #8a8475;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ========================================
+   SETTINGS LIST
+   ======================================== */
+.settings-list {
+  background: transparent;
+  padding: 0;
+}
+
+.setting-item {
+  --background: rgba(251, 243, 209, 0.9);
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --inner-padding-end: 0;
+  margin-bottom: 8px;
+  border: 1px solid rgba(197, 199, 188, 0.3);
+  box-shadow: 0 2px 8px rgba(45, 38, 32, 0.06);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(182, 174, 159, 0.2);
+    border-color: #B6AE9F;
+  }
+
+  ion-label {
+    h3 {
+      font-weight: 600;
+      color: #2d2620;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    p {
+      color: #8a8475;
+      font-size: 0.8125rem;
+    }
+  }
+}
+
+.item-icon {
+  color: #B6AE9F;
+  font-size: 1.25rem;
+  margin-right: 12px;
+
+  &.danger {
+    color: #c29b8c;
+  }
+}
+
+.danger-text {
+  color: #c29b8c !important;
+}
+
+ion-toggle {
+  --background: #DEDED1;
+  --background-checked: #B6AE9F;
+  --handle-background: #ffffff;
+  --handle-background-checked: #ffffff;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 480px) {
+  .stats-grid {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-icon {
+    font-size: 1.75rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .stat-value {
+    font-size: 2rem;
+  }
+}
+

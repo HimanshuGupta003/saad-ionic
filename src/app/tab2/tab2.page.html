@@ -1,11 +1,14 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Map
+<ion-header [translucent]="true" class="modern-header">
+  <ion-toolbar class="gradient-toolbar">
+    <ion-title class="modern-title">
+      <div class="header-content">
+        <ion-icon name="map" class="header-icon"></ion-icon>
+        <span class="title-text">MEMORY MAP</span>
+      </div>
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="modern-content">
   <div id="map"></div>
 </ion-content>

@@ -1,17 +1,79 @@
-/*
- * This targets the ion-content on this page
- * and disables its ability to scroll.
-*/
+/* ========================================
+   WARM MAP VIEW STYLING
+   ======================================== */
+
+/* Remove scroll from content */
 :host {
   ion-content {
     --overflow: hidden;
   }
 }
 
-/*
- * This gives the map its size.
-*/
+/* ========================================
+   HEADER - Warm Gradient
+   ======================================== */
+.modern-header {
+  ion-toolbar {
+    --background: transparent;
+  }
+}
+
+.gradient-toolbar {
+  --background: linear-gradient(135deg, #B6AE9F 0%, #C5C7BC 100%);
+  --color: #2d2620;
+  border-bottom: 1px solid rgba(222, 222, 209, 0.5);
+  box-shadow: 0 2px 8px rgba(182, 174, 159, 0.2);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.header-icon {
+  font-size: 1.5rem;
+  color: #2d2620;
+}
+
+.title-text {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #2d2620;
+  letter-spacing: 1.5px;
+}
+
+/* Map container */
 #map {
   width: 100%;
   height: 100%;
+  position: relative;
 }
+
+/* Custom warm map controls overlay */
+.map-controls {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-control-btn {
+  --background: rgba(251, 243, 209, 0.9);
+  --color: #2d2620;
+  --border-radius: 12px;
+  --box-shadow: 0 4px 16px rgba(45, 38, 32, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  width: 44px;
+  height: 44px;
+  
+  &:hover {
+    --background: rgba(255, 255, 255, 0.3);
+  }
+}
+

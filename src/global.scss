@@ -35,4 +35,126 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+/* Disabled dark mode to use warm neutral theme */
+
+/* ========================================
+   WARM NEUTRAL DESIGN SYSTEM
+   ======================================== */
+
+/* Smooth rendering */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: #FBF3D1;
+}
+
+ion-title {
+  font-weight: 700;
+}
+
+/* Button styling */
+ion-button {
+  --border-radius: 12px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.3px;
+  
+  &[color="primary"] {
+    --background: linear-gradient(135deg, #B6AE9F 0%, #C5C7BC 100%);
+    --color: #2d2620;
+    --box-shadow: 0 2px 8px rgba(182, 174, 159, 0.3);
+  }
+}
+
+/* FAB button */
+ion-fab-button {
+  --border-radius: 50%;
+  --box-shadow: 0 4px 12px rgba(182, 174, 159, 0.4);
+}
+
+/* Modal */
+ion-modal {
+  --border-radius: 20px 20px 0 0;
+  --box-shadow: 0 -2px 16px rgba(45, 38, 32, 0.15);
+  --backdrop-opacity: 0.5;
+  --background: #FBF3D1;
+}
+
+/* Card styling */
+ion-card {
+  border-radius: 16px;
+  background: #FBF3D1;
+  border: 2px solid #DEDED1;
+  box-shadow: 0 2px 8px rgba(45, 38, 32, 0.08);
+  
+  &:hover {
+    box-shadow: 0 4px 16px rgba(182, 174, 159, 0.25);
+  }
+}
+
+/* Input styling */
+ion-input,
+ion-textarea {
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --background: #DEDED1;
+  --color: #2d2620;
+  border: 1px solid #C5C7BC;
+}
+
+/* Loading */
+ion-loading {
+  --spinner-color: #B6AE9F;
+  --background: rgba(251, 243, 209, 0.95);
+}
+
+/* Toast */
+ion-toast {
+  --border-radius: 12px;
+  --box-shadow: 0 4px 12px rgba(45, 38, 32, 0.15);
+  --background: #DEDED1;
+  font-weight: 600;
+  color: #2d2620;
+}
+
+/* Tabs bar */
+ion-tab-bar {
+  --background: linear-gradient(135deg, #B6AE9F 0%, #C5C7BC 100%);
+  border-top: 2px solid #DEDED1;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  box-shadow: 0 -2px 12px rgba(45, 38, 32, 0.1);
+}
+
+ion-tab-button {
+  --color-selected: #2d2620;
+  --color: rgba(45, 38, 32, 0.6);
+  
+  &.tab-selected {
+    ion-icon,
+    ion-label {
+      font-weight: 700;
+    }
+  }
+}
+
+/* Utility classes */
+.gradient-bg {
+  background: linear-gradient(135deg, #B6AE9F 0%, #C5C7BC 100%);
+}
+
+.text-primary {
+  color: #B6AE9F;
+}
+
+.text-muted {
+  color: #8a8475;
+}
+

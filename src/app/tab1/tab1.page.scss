@@ -1,168 +1,362 @@
-:host ion-content::part(scroll) {
-  &::-webkit-scrollbar {
-    display: none;
+/* ========================================
+   HEADER - Warm Gradient
+   ======================================== */
+.modern-header {
+  ion-toolbar {
+    --background: transparent;
   }
 }
-/* Makes the list cards feel modern */
+
+.gradient-toolbar {
+  --background: linear-gradient(135deg, #B6AE9F 0%, #C5C7BC 100%);
+  --color: #2d2620;
+  border-bottom: 1px solid rgba(222, 222, 209, 0.5);
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(182, 174, 159, 0.2);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.header-icon {
+  font-size: 1.5rem;
+  color: #2d2620;
+}
+
+.header-icon-large {
+  font-size: 2rem;
+  color: #2d2620;
+}
+
+.title-text {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #2d2620;
+  letter-spacing: 1.5px;
+}
+
+.modern-title-large .title-text {
+  font-size: 1.5rem;
+}
+
+/* ========================================
+   CONTENT - Warm Background
+   ======================================== */
+.modern-content {
+  --background: linear-gradient(
+    180deg,
+    #FBF3D1 0%,
+    #DEDED1 100%
+  );
+}
+
+/* ========================================
+   ENTRY LIST - Warm Neutral Design
+   ======================================== */
 .entry-list {
-  padding: 0;
+  padding: 16px;
   background: transparent;
-  padding-bottom: 80px; 
 }
 
+/* Warm card design */
 .entry-item {
-  margin: 16px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 16px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FBF3D1;
+  border: 2px solid #DEDED1;
+  box-shadow: 
+    0 2px 8px rgba(45, 38, 32, 0.08),
+    0 1px 3px rgba(45, 38, 32, 0.12);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 4px 16px rgba(182, 174, 159, 0.25),
+      0 2px 8px rgba(45, 38, 32, 0.12);
+    border-color: #B6AE9F;
+  }
+}
+
+.modern-item {
   --padding-start: 0;
-  --inner-padding-end: 0; // We keep this but fix the label padding manually
+  --inner-padding-end: 0;
+  --background: transparent;
+  
+  &::part(native) {
+    background: transparent;
+  }
 }
 
-ion-item::part(native) {
-  border-radius: 12px;
-}
-
-/* * Date Badge Styling
- */
+/* ========================================
+   DATE BADGE - Warm Accent
+   ======================================== */
 .date-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  background: linear-gradient(135deg, #B6AE9F 0%, #C5C7BC 100%);
+  position: relative;
+}
+
+.date-badge-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 65px;   // --- FIX: Reduced from 70px
-  height: 65px;  // --- FIX: Reduced from 70px
-  background-color: var(--ion-color-primary);
-  color: var(--ion-color-primary-contrast);
-  border-radius: 12px 0 0 12px;
-  margin-right: 12px;
-  padding: 6px 4px;
+  padding: 16px 12px;
+  color: #2d2620;
 }
 
 .date-badge .month {
-  font-size: 0.7em; // --- FIX: Reduced from 0.8em
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 1.5px;
+  opacity: 0.85;
 }
 
 .date-badge .day {
-  font-size: 1.5em; // --- FIX: Reduced from 1.8em
-  font-weight: 700;
+  font-size: 1.75rem;
+  font-weight: 800;
   line-height: 1;
+  margin: 4px 0;
 }
 
 .date-badge .year {
-  font-size: 0.7em;
-  opacity: 0.8;
-}
-
-/* * --- NEW FIX FOR "HIDDEN TEXT" ---
- * This manually adds padding to the label
- * ONLY when it's in an item with a detail arrow.
-*/
-.entry-item ion-label {
-  padding-right: 16px; 
-}
-// ---------------------------------
-
-ion-label h2 {
+  font-size: 0.65rem;
   font-weight: 600;
-  margin-bottom: 4px;
+  opacity: 0.75;
 }
 
-ion-label p {
-  font-size: 0.9em;
-  color: var(--ion-color-medium-shade);
+/* ========================================
+   ENTRY CONTENT - Warm Typography
+   ======================================== */
+.modern-label {
+  padding: 16px !important;
 }
 
-/* * Empty State Styling 
- */
+.entry-content-wrapper {
+  width: 100%;
+}
+
+.entry-title {
+  font-weight: 700;
+  font-size: 1.125rem;
+  margin-bottom: 8px;
+  color: #2d2620;
+  line-height: 1.4;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.entry-excerpt {
+  font-size: 0.875rem;
+  color: #5a5047;
+  line-height: 1.6;
+  margin-top: 4px;
+  font-weight: 400;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ========================================
+   PHOTO - Natural Border
+   ======================================== */
+.entry-photo {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border: 2px solid #DEDED1;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: scale(1.01);
+    border-color: #B6AE9F;
+  }
+}
+
+/* ========================================
+   TAGS - Warm Pills
+   ======================================== */
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #DEDED1;
+  color: #5a5047;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid #C5C7BC;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: #C5C7BC;
+    border-color: #B6AE9F;
+  }
+}
+
+.tag-icon {
+  font-size: 0.75rem;
+}
+
+/* ========================================
+   MOOD DISPLAY - Subtle Effect
+   ======================================== */
+.mood-display {
+  display: flex;
+  align-items: center;
+  padding-right: 12px;
+}
+
+.mood-emoji {
+  font-size: 1.75rem;
+  opacity: 0.9;
+}
+
+/* ========================================
+   DELETE OPTION
+   ======================================== */
+.delete-option {
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+/* ========================================
+   EMPTY STATE - Warm Design
+   ======================================== */
 .empty-state {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 70%; 
-  color: var(--ion-color-medium);
+  min-height: 70vh;
+  padding: 32px;
+}
+
+.empty-state-container {
   text-align: center;
+  max-width: 320px;
 }
 
-.empty-state ion-icon {
-  font-size: 80px;
-  margin-bottom: 16px;
-  opacity: 0.7;
-}
-
-.empty-state h3 {
-  font-weight: 600;
-}
-
-/* * ----------------------------------------
- * "Pop-in" Animation for Floating Button
- * ----------------------------------------
-*/
-@keyframes pop-in {
-  0% {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-ion-fab {
-  opacity: 0;
-  transform: scale(0.5);
-  animation-name: pop-in;
-  animation-duration: 0.4s;
-  animation-timing-function: ease-out;
-  animation-delay: 0.3s;
-  animation-fill-mode: forwards;
-}
-
-/*
- * ----------------------------------------
- * Mood Emoji Styling
- * ----------------------------------------
-*/
-.mood-display {
-  font-size: 1.6em; // Make the emoji a bit bigger
-  margin-right: 8px;  // Add some space before the "detail" arrow
-  // This prevents it from feeling cramped
-}
-
-/*
- * ----------------------------------------
- * Tag Styling
- * ----------------------------------------
-*/
-.tags-container {
+.empty-icon-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #B6AE9F 0%, #C5C7BC 100%);
   display: flex;
-  flex-wrap: wrap; // Allows tags to wrap to the next line
-  gap: 6px; // Space between tags
-  margin-top: 8px; // Space below the title
-  margin-bottom: 4px; // Space above the content
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  box-shadow: 0 8px 24px rgba(182, 174, 159, 0.3);
 }
 
-.tag {
-  background-color: var(--ion-color-light-shade, #f0f0f0);
-  color: var(--ion-color-medium-shade, #555);
-  padding: 4px 10px; // Vertical and horizontal padding
-  border-radius: 12px; // Makes it a "pill" shape
-  font-size: 0.75em;
-  font-weight: 600;
+.empty-icon {
+  font-size: 3.5rem;
+  color: #2d2620;
 }
 
-/*
- * ----------------------------------------
- * Entry Photo Styling
- * ----------------------------------------
-*/
-.entry-photo {
-  width: 100%;
-  height: 150px;       // Give it a fixed height
-  object-fit: cover;   // This makes the image fill the space, cropping as needed
-  border-radius: 6px;  // Rounded corners
-  margin-bottom: 8px;  // Space between the photo and the title
+.empty-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2d2620;
+  margin-bottom: 12px;
 }
+
+.empty-text {
+  font-size: 1rem;
+  color: #5a5047;
+  margin-bottom: 8px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.empty-subtext {
+  font-size: 0.875rem;
+  color: #8a8475;
+}
+
+/* ========================================
+   FAB BUTTON - Warm Gradient
+   ======================================== */
+.modern-fab {
+  margin: 16px;
+}
+
+.gradient-fab {
+  --background: linear-gradient(135deg, #B6AE9F 0%, #C5C7BC 100%);
+  --box-shadow: 
+    0 4px 12px rgba(182, 174, 159, 0.4),
+    0 2px 4px rgba(45, 38, 32, 0.15);
+  width: 56px;
+  height: 56px;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    --box-shadow: 
+      0 6px 20px rgba(182, 174, 159, 0.5),
+      0 4px 8px rgba(45, 38, 32, 0.2);
+    transform: translateY(-2px);
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+  
+  ion-icon {
+    font-size: 28px;
+    color: #2d2620;
+  }
+}
+
+/* ========================================
+   RESPONSIVE - Mobile Optimization
+   ======================================== */
+@media (max-width: 480px) {
+  .entry-item {
+    margin-bottom: 12px;
+  }
+
+  .date-badge {
+    min-width: 68px;
+  }
+
+  .entry-photo {
+    height: 140px;
+  }
+
+  .entry-title {
+    font-size: 1rem;
+  }
+
+  .modern-label {
+    padding: 12px !important;
+  }
+}
+
+

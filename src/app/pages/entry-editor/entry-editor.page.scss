@@ -1,16 +1,140 @@
-/*
- * ----------------------------------------
- * Photo Container Styling
- * ----------------------------------------
-*/
+/* ========================================
+   ENTRY EDITOR - Warm Neutral Design
+   ======================================== */
+
+/* Content with warm gradient */
+ion-content {
+  --background: linear-gradient(
+    180deg,
+    #FBF3D1 0%,
+    #DEDED1 100%
+  );
+}
+
+/* Header */
+ion-toolbar {
+  --background: linear-gradient(135deg, #B6AE9F 0%, #C5C7BC 100%);
+  --color: #2d2620;
+  border-bottom: 2px solid #DEDED1;
+  
+  ion-title {
+    font-weight: 700;
+  }
+  
+  ion-button {
+    --color: #2d2620;
+    font-weight: 600;
+  }
+}
+
+/* Form container */
+.entry-form {
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Photo container */
 .photo-container {
-  margin-bottom: 16px; // Space below the photo
+  margin-bottom: 16px;
+  background: #DEDED1;
+  border-radius: 12px;
+  padding: 12px;
+  border: 2px solid #C5C7BC;
 
   img {
     width: 100%;
     height: auto;
-    border-radius: 8px; // Rounded corners
-    border: 1px solid var(--ion-color-step-200, #e0e0e0);
-    margin-bottom: 8px;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
   }
 }
+
+/* Input items */
+ion-item {
+  --background: #DEDED1;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid #C5C7BC;
+}
+
+/* Labels */
+ion-label {
+  font-weight: 600;
+  color: #2d2620;
+  margin-bottom: 8px;
+}
+
+/* Inputs and textareas */
+ion-input,
+ion-textarea,
+ion-select {
+  --background: transparent;
+  --color: #2d2620;
+  --placeholder-color: #8a8475;
+  --placeholder-opacity: 1;
+}
+
+/* Textarea specific */
+ion-textarea {
+  min-height: 200px;
+}
+
+/* Buttons */
+ion-button {
+  margin: 8px 0;
+  --border-radius: 12px;
+  font-weight: 600;
+  
+  &[fill="solid"] {
+    --background: linear-gradient(135deg, #B6AE9F 0%, #C5C7BC 100%);
+    --color: #2d2620;
+    --box-shadow: 0 2px 8px rgba(182, 174, 159, 0.3);
+  }
+  
+  &.button-outline {
+    --border-width: 2px;
+    --border-color: #B6AE9F;
+    --color: #2d2620;
+  }
+}
+
+/* Tag chips */
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: #DEDED1;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #C5C7BC;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #C5C7BC;
+  color: #2d2620;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid #B6AE9F;
+  
+  ion-icon {
+    font-size: 1rem;
+    cursor: pointer;
+    opacity: 0.8;
+    
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+

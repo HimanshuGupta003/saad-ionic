@@ -1,1 +1,40 @@
+﻿/* ========================================
+   TAB BAR - Warm Neutral Design
+   ======================================== */
+
+.warm-tab-bar {
+  --background: linear-gradient(180deg, #B6AE9F 0%, #C5C7BC 100%);
+  border-top: 1px solid rgba(222, 222, 209, 0.5);
+  box-shadow: 0 -2px 12px rgba(45, 38, 32, 0.1);
+  padding: 4px 0;
+  height: 60px;
+}
+
+.warm-tab-button {
+  --color: rgba(45, 38, 32, 0.6);
+  --color-selected: #2d2620;
+  
+  ion-icon {
+    font-size: 1.5rem;
+    margin-bottom: 2px;
+  }
+  
+  ion-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  
+  &.tab-selected {
+    ion-icon {
+      transform: scale(1.1);
+      transition: transform 0.2s ease;
+    }
+    
+    ion-label {
+      font-weight: 700;
+    }
+  }
+}
 
